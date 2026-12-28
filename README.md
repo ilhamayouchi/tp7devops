@@ -6,7 +6,7 @@ Ce TP compare deux versions d’une application Java 17 avec JUnit 5, JaCoCo et 
 
 ## Résultats mesurés
 
-| Indicateur | [Avant](avant/mesures.json) | [Après](apres/mesures.json) |
+| Indicateur | [Avant](avant/mesures.json) | [Intermédiaire](apres/mesures.json) |
 |---|---:|---:|
 | Couverture | 12,5 % | 100 % |
 | Bugs | 1 | 0 |
@@ -20,9 +20,9 @@ La [première analyse](https://github.com/ilhamayouchi/tp7devops/actions/runs/52
 
 ![Analyse initiale](avant/tableau.png)
 
-La [deuxième analyse](https://github.com/ilhamayouchi/tp7devops/actions/runs/52301402909) conserve un avertissement S2629. La dernière modification diffère la construction du message de bienvenue jusqu’à son affichage. Le résultat final se trouve dans l’artefact de la dernière exécution CI.
+La [deuxième analyse](https://github.com/ilhamayouchi/tp7devops/actions/runs/52301402909) conserve un avertissement S2629. La dernière modification diffère la construction du message de bienvenue jusqu’à son affichage. La [dernière analyse](https://github.com/ilhamayouchi/tp7devops/actions/runs/52301920835) confirme 100 % de couverture, zéro problème ouvert et zéro minute de dette technique. [Mesures finales](final/mesures.json)
 
-![Analyse après correction](apres/tableau.png)
+![Résultat final](final/tableau.png)
 
 ## Exécution locale
 
@@ -42,3 +42,4 @@ Le [workflow](.github/workflows/sonarqube.yml) analyse les push sur `main` et `d
 Le [Quality Gate initial](avant/gate.json) indique OK sans condition évaluée sur le nouveau code. Le workflow vérifie donc aussi le code global après correction. Il exige au moins 80 % de couverture, moins de 3 % de duplication, aucun bug et aucune vulnérabilité.
 
 Pour conserver un historique sur un serveur permanent accessible depuis GitHub, créer le projet et configurer la variable Actions `SONAR_HOST_URL` et le secret `SONAR_TOKEN`. Ce mode facultatif est désactivé par défaut.
+
