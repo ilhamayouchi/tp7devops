@@ -1,0 +1,50 @@
+[
+  {
+    "rule": "java:S3400",
+    "line": 5,
+    "message": "Remove this method and declare a constant for this value.",
+    "severity": "MINOR"
+  },
+  {
+    "rule": "java:S1481",
+    "line": 9,
+    "message": "Remove this unused \"unused\" local variable.",
+    "severity": "MINOR"
+  },
+  {
+    "rule": "java:S1854",
+    "line": 9,
+    "message": "Remove this useless assignment to local variable \"unused\".",
+    "severity": "MAJOR"
+  },
+  {
+    "rule": "java:S1854",
+    "line": 10,
+    "message": "Remove this useless assignment to local variable \"password\".",
+    "severity": "MAJOR"
+  },
+  {
+    "rule": "java:S1481",
+    "line": 10,
+    "message": "Remove this unused \"password\" local variable.",
+    "severity": "MINOR"
+  },
+  {
+    "rule": "java:S106",
+    "line": 12,
+    "message": "Replace this use of System.out by a logger.",
+    "severity": "MAJOR"
+  },
+  {
+    "rule": "java:S3518",
+    "line": 13,
+    "message": "Make sure \"divisor\" can't be zero before doing this division.",
+    "severity": "CRITICAL"
+  },
+  {
+    "rule": "java:S106",
+    "line": 13,
+    "message": "Replace this use of System.out by a logger.",
+    "severity": "MAJOR"
+  }
+]
