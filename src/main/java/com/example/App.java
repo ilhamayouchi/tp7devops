@@ -21,7 +21,7 @@ public final class App {
     }
 
     public static void main(String[] args) {
-        LOG.info(greeting("Java"));
+        LOG.info(() -> greeting("Java"));
         LOG.info(() -> "10 / 2 = " + divide(10, 2));
         LOG.info("Au revoir");
     }

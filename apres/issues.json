@@ -1,0 +1,8 @@
+[
+  {
+    "rule": "java:S2629",
+    "line": 24,
+    "message": "Invoke method(s) only conditionally.",
+    "severity": "MAJOR"
+  }
+]
