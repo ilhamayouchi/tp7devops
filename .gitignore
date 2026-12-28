@@ -1,0 +1,7 @@
+target/
+.scannerwork/
+.sonar/
+.env
+.idea/
+node_modules/
+resultats/

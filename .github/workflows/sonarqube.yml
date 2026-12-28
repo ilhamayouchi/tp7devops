@@ -1,0 +1,57 @@
+name: SonarQube Analysis
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonarqube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SONAR_HOST_URL: http://127.0.0.1:9000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: sonar-java-10.6-${{ runner.os }}
+      - name: Démarrer SonarQube
+        run: |
+          docker run -d --name sonar -p 127.0.0.1:9000:9000 -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true sonarqube:10.6-community
+      - name: Tests et couverture
+        run: mvn -B -ntp clean verify
+      - name: Créer le projet et analyser
+        run: bash ci/analyse.sh
+      - name: Capturer le tableau de bord
+        if: always() && hashFiles('resultats/gate.json') != ''
+        run: |
+          npm install --no-save playwright@1.55.1
+          node ci/capture.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qualite
+          path: |
+            resultats/
+            target/site/jacoco/
+            target/surefire-reports/*.xml
+      - name: Vérifier le Quality Gate
+        run: jq -e '.projectStatus.status == "OK"' resultats/gate.json
+      - if: failure()
+        run: docker logs sonar --tail 15
+      - if: always()
+        run: docker rm -f sonar
